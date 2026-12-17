@@ -1,0 +1,127 @@
+{
+  "trainingComparison": {
+    "eventId": "RES-BENCH-400",
+    "conventional": {
+      "planId": "PLAN-0FC4F259",
+      "strategyName": "Candidate A: Comfort-First Baseline",
+      "initialPreferenceCost": 6741,
+      "planningLatencyMs": 6970,
+      "reserveCapacityTotal": 20,
+      "reserveUtilizationPct": 20.0,
+      "totalScenarios": 14,
+      "verifiedScenarios": 8,
+      "failedScenarios": 6,
+      "unverifiedScenarios": 0,
+      "recoverySuccessRate": 57.14,
+      "meanGuestRelocation": 0.62,
+      "worstCaseRelocation": 3,
+      "mandatoryViolations": 0,
+      "meanRecoveryLatencyMs": 3591.6
+    },
+    "aasan": {
+      "planId": "PLAN-E6A6A7BA",
+      "strategyName": "Candidate F: Combined Family, Warmth & Accessibility Reserve",
+      "initialPreferenceCost": 5586,
+      "planningLatencyMs": 6477,
+      "reserveCapacityTotal": 20,
+      "reserveUtilizationPct": 20.0,
+      "totalScenarios": 14,
+      "verifiedScenarios": 11,
+      "failedScenarios": 3,
+      "unverifiedScenarios": 0,
+      "recoverySuccessRate": 78.57,
+      "meanGuestRelocation": 1.09,
+      "worstCaseRelocation": 3,
+      "mandatoryViolations": 0,
+      "meanRecoveryLatencyMs": 3207.8
+    },
+    "hypothesisSupported": true,
+    "summary": "Under identical venue capacity (420 seats, 20 reserve) and identical disruptions, AASAN RAPID achieved 78.57% verified recovery (mean 1.09 moves, worst-case 3) vs Conventional CP-SAT at 57.14% (mean 0.62 moves, worst-case 3)."
+  },
+  "unseenComparison": {
+    "eventId": "RES-BENCH-400",
+    "conventional": {
+      "planId": "PLAN-0FC4F259",
+      "strategyName": "Candidate A: Comfort-First Baseline",
+      "initialPreferenceCost": 6741,
+      "planningLatencyMs": 6970,
+      "reserveCapacityTotal": 20,
+      "reserveUtilizationPct": 25.0,
+      "totalScenarios": 10,
+      "verifiedScenarios": 7,
+      "failedScenarios": 3,
+      "unverifiedScenarios": 0,
+      "recoverySuccessRate": 70.0,
+      "meanGuestRelocation": 1.29,
+      "worstCaseRelocation": 3,
+      "mandatoryViolations": 0,
+      "meanRecoveryLatencyMs": 3614.5
+    },
+    "aasan": {
+      "planId": "PLAN-E6A6A7BA",
+      "strategyName": "Candidate F: Combined Family, Warmth & Accessibility Reserve",
+      "initialPreferenceCost": 5586,
+      "planningLatencyMs": 6477,
+      "reserveCapacityTotal": 20,
+      "reserveUtilizationPct": 25.0,
+      "totalScenarios": 10,
+      "verifiedScenarios": 7,
+      "failedScenarios": 3,
+      "unverifiedScenarios": 0,
+      "recoverySuccessRate": 70.0,
+      "meanGuestRelocation": 0.86,
+      "worstCaseRelocation": 2,
+      "mandatoryViolations": 0,
+      "meanRecoveryLatencyMs": 2837.8
+    },
+    "hypothesisSupported": true,
+    "summary": "Under identical venue capacity (420 seats, 20 reserve) and identical disruptions, AASAN RAPID achieved 70.0% verified recovery (mean 0.86 moves, worst-case 2) vs Conventional CP-SAT at 70.0% (mean 1.29 moves, worst-case 3)."
+  },
+  "candidates": [
+    {
+      "strategyName": "Candidate A: Comfort-First Baseline",
+      "preferenceCost": 6741,
+      "resilienceScore": 57.14,
+      "verifiedCount": 8,
+      "worstCaseRelocation": 3,
+      "meanRelocation": 0.62,
+      "runtimeMs": 6970
+    },
+    {
+      "strategyName": "Candidate B: Contiguous Family Reserve",
+      "preferenceCost": 7492,
+      "resilienceScore": 78.57,
+      "verifiedCount": 11,
+      "worstCaseRelocation": 5,
+      "meanRelocation": 1.64,
+      "runtimeMs": 7116
+    },
+    {
+      "strategyName": "Candidate C: Accessibility-Aware Reserve",
+      "preferenceCost": 7304,
+      "resilienceScore": 71.43,
+      "verifiedCount": 10,
+      "worstCaseRelocation": 4,
+      "meanRelocation": 1.1,
+      "runtimeMs": 7100
+    },
+    {
+      "strategyName": "Candidate D: Heated-Zone Reserve",
+      "preferenceCost": 6007,
+      "resilienceScore": 78.57,
+      "verifiedCount": 11,
+      "worstCaseRelocation": 5,
+      "meanRelocation": 1.55,
+      "runtimeMs": 7116
+    },
+    {
+      "strategyName": "Candidate F: Combined Family, Warmth & Accessibility Reserve",
+      "preferenceCost": 5586,
+      "resilienceScore": 78.57,
+      "verifiedCount": 11,
+      "worstCaseRelocation": 3,
+      "meanRelocation": 1.09,
+      "runtimeMs": 6477
+    }
+  ]
+}

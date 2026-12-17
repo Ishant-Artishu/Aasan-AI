@@ -1,0 +1,21 @@
+guestId,name,familyId,rsvpStatus,accessibilityRequired,warmthPreference,mandatoryThermal,isVip,isElder,caregiverId,mustSitWith,mustNotSitWith,preferredCompanions,preferredTableId,checkedIn,locked,notes
+G001,Dadi Kabir Sharma,FAM-01-SHARMA,CONFIRMED,False,HIGH,True,True,True,,,,G002,,False,False,VIP Family
+G002,Ananya Sharma,FAM-01-SHARMA,CONFIRMED,False,HIGH,False,True,False,,,G012,,,False,False,VIP Family
+G003,Siddharth Verma,FAM-02-VERMA,CONFIRMED,False,NONE,False,True,False,,,,G004,,False,False,VIP Family
+G004,Pooja Verma,FAM-02-VERMA,CONFIRMED,False,NONE,False,True,False,,,,,,False,False,VIP Family
+G005,Suresh Verma,FAM-02-VERMA,CONFIRMED,False,NONE,False,False,False,,,,G006,,False,False,
+G006,Ananya Verma,FAM-02-VERMA,CONFIRMED,False,NONE,False,False,False,,,,,,False,False,
+G007,Nani Kabir Gupta,FAM-03-GUPTA,CONFIRMED,False,HIGH,True,False,True,,,,G008,,False,False,
+G008,Geeta Gupta,FAM-03-GUPTA,CONFIRMED,False,NONE,False,False,False,,,,,,False,False,
+G009,Manoj Gupta,FAM-03-GUPTA,CONFIRMED,False,NONE,False,False,False,,,,G010,,False,False,
+G010,Pooja Gupta,FAM-03-GUPTA,CONFIRMED,False,NONE,False,False,False,,,G011,,,False,False,
+G011,Vivaan Kapoor,FAM-04-KAPOOR,CONFIRMED,False,NONE,False,False,False,,,G010,G012,,False,False,
+G012,Sarla Kapoor,FAM-04-KAPOOR,CONFIRMED,False,NONE,False,False,False,,,G002,,,False,False,
+G013,Nikhil Kapoor,FAM-04-KAPOOR,CONFIRMED,False,NONE,False,False,False,,,,,,False,False,
+G014,Tauji Mahesh Malhotra,FAM-05-MALHOTRA,CONFIRMED,True,HIGH,False,False,True,G015,,,G015,,False,False,Wheelchair accessible + caregiver required
+G015,Divya Malhotra,FAM-05-MALHOTRA,CONFIRMED,False,NONE,False,False,False,,,,,,False,False,Caregiver for G014
+G016,Harsh Malhotra,FAM-05-MALHOTRA,CONFIRMED,False,NONE,False,False,False,,,,G017,,False,False,
+G017,Pooja Malhotra,FAM-05-MALHOTRA,CONFIRMED,False,NONE,False,False,False,,,,,,False,False,
+G018,Arjun Malhotra,FAM-05-MALHOTRA,CONFIRMED,False,NONE,False,False,False,,,,,,False,False,
+G019,Sneha Malhotra,FAM-05-MALHOTRA,CONFIRMED,False,NONE,False,False,False,,,,,,False,False,
+G020,Kabir Malhotra,FAM-05-MALHOTRA,CONFIRMED,False,NONE,False,False,False,,,,,,False,False,

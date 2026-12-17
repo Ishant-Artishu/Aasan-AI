@@ -1,0 +1,31 @@
+{
+  "dataset": {
+    "guests": 400,
+    "tables": 42,
+    "capacity": 420
+  },
+  "greedy": {
+    "status": "FEASIBLE",
+    "validation": "FAILED",
+    "preferenceCost": 1467,
+    "runtimeMs": 348
+  },
+  "conventionalCpSat": {
+    "status": "FEASIBLE",
+    "validation": "PASSED",
+    "preferenceCost": 4179,
+    "runtimeMs": 8342
+  },
+  "rapid": {
+    "selectedStrategy": "Candidate D: Heated-Zone Reserve",
+    "status": "FEASIBLE",
+    "validation": "PASSED",
+    "preferenceCost": 5599,
+    "resilienceScore": 81.82,
+    "verifiedCount": 9,
+    "totalScenarios": 11,
+    "worstCaseRelocation": 2,
+    "meanRelocation": 1.0,
+    "totalRuntimeMs": 53833
+  }
+}

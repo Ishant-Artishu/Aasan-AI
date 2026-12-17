@@ -1,0 +1,171 @@
+{
+  "venueId": "VENUE#SHARMA2026",
+  "name": "The Royal Winter Courtyard \u2014 Sharma Wedding",
+  "width": 1200.0,
+  "height": 840.0,
+  "stage": {
+    "label": "Mandap & Main Stage",
+    "positionX": 430.0,
+    "positionY": 42.0,
+    "width": 340.0,
+    "height": 78.0
+  },
+  "tables": [
+    {
+      "tableId": "T01",
+      "label": "Table 01",
+      "capacity": 8,
+      "accessiblePositions": 0,
+      "accessibleSeatIndices": [],
+      "warmZoneId": "H1",
+      "nearDraught": false,
+      "stageDistance": 5.97,
+      "positionX": 140.0,
+      "positionY": 210.0,
+      "radius": 38.0,
+      "available": true
+    },
+    {
+      "tableId": "T02",
+      "label": "Table 02",
+      "capacity": 8,
+      "accessiblePositions": 0,
+      "accessibleSeatIndices": [],
+      "warmZoneId": "H1",
+      "nearDraught": false,
+      "stageDistance": 4.17,
+      "positionX": 292.0,
+      "positionY": 210.0,
+      "radius": 38.0,
+      "available": true
+    },
+    {
+      "tableId": "T03",
+      "label": "Table 03",
+      "capacity": 8,
+      "accessiblePositions": 2,
+      "accessibleSeatIndices": [
+        0,
+        1
+      ],
+      "warmZoneId": null,
+      "nearDraught": false,
+      "stageDistance": 2.53,
+      "positionX": 444.0,
+      "positionY": 210.0,
+      "radius": 38.0,
+      "available": true
+    }
+  ],
+  "warmZones": [
+    {
+      "zoneId": "H1",
+      "name": "Royal Hearth Left (H1)",
+      "heaterIds": [
+        "HTR-1"
+      ],
+      "active": true,
+      "x": 75.0,
+      "y": 155.0,
+      "width": 325.0,
+      "height": 225.0
+    },
+    {
+      "zoneId": "H2",
+      "name": "Mandap Warm Pavilion (H2)",
+      "heaterIds": [
+        "HTR-2"
+      ],
+      "active": true,
+      "x": 435.0,
+      "y": 155.0,
+      "width": 325.0,
+      "height": 225.0
+    },
+    {
+      "zoneId": "H3",
+      "name": "Royal Hearth Right (H3)",
+      "heaterIds": [
+        "HTR-3"
+      ],
+      "active": true,
+      "x": 795.0,
+      "y": 155.0,
+      "width": 325.0,
+      "height": 225.0
+    }
+  ],
+  "heaters": [
+    {
+      "heaterId": "HTR-1",
+      "label": "Heater H1",
+      "warmZoneId": "H1",
+      "positionX": 235.0,
+      "positionY": 168.0,
+      "radius": 150.0,
+      "active": true
+    },
+    {
+      "heaterId": "HTR-2",
+      "label": "Heater H2",
+      "warmZoneId": "H2",
+      "positionX": 595.0,
+      "positionY": 168.0,
+      "radius": 150.0,
+      "active": true
+    },
+    {
+      "heaterId": "HTR-3",
+      "label": "Heater H3",
+      "warmZoneId": "H3",
+      "positionX": 955.0,
+      "positionY": 168.0,
+      "radius": 150.0,
+      "active": true
+    }
+  ],
+  "entrances": [
+    {
+      "entranceId": "ENT-1",
+      "label": "West Garden Entrance",
+      "positionX": 30.0,
+      "positionY": 670.0,
+      "width": 30.0,
+      "height": 110.0,
+      "draughtRadius": 190.0
+    },
+    {
+      "entranceId": "ENT-2",
+      "label": "East Courtyard Gate",
+      "positionX": 1140.0,
+      "positionY": 670.0,
+      "width": 30.0,
+      "height": 110.0,
+      "draughtRadius": 190.0
+    }
+  ],
+  "walkways": [
+    {
+      "walkwayId": "WLK-1",
+      "label": "Central Accessible Aisle",
+      "points": [
+        600.0,
+        130.0,
+        600.0,
+        800.0
+      ],
+      "width": 44.0
+    },
+    {
+      "walkwayId": "WLK-2",
+      "label": "Cross Accessible Corridor",
+      "points": [
+        60.0,
+        480.0,
+        1140.0,
+        480.0
+      ],
+      "width": 38.0
+    }
+  ]
+}

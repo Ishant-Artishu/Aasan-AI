@@ -1,0 +1,168 @@
+[
+  {
+    "scenarioId": "S01",
+    "type": "UNEXPECTED_FAMILY",
+    "name": "Unexpected family of 2",
+    "description": "2 unexpected outstation guests arrive",
+    "params": {
+      "guestCount": 2,
+      "familyName": "Kulkarni-Late"
+    }
+  },
+  {
+    "scenarioId": "S02",
+    "type": "UNEXPECTED_FAMILY",
+    "name": "Unexpected family of 4",
+    "description": "Gupta family brings 4 extra guests",
+    "params": {
+      "guestCount": 4,
+      "familyName": "Gupta-Extra"
+    }
+  },
+  {
+    "scenarioId": "S03",
+    "type": "UNEXPECTED_FAMILY",
+    "name": "Unexpected family of 6",
+    "description": "6 unexpected relatives arrive together",
+    "params": {
+      "guestCount": 6,
+      "familyName": "Kapoor-Relatives"
+    }
+  },
+  {
+    "scenarioId": "S04",
+    "type": "UNEXPECTED_FAMILY",
+    "name": "Unexpected family of 8",
+    "description": "Large family group of 8 arrives last minute",
+    "params": {
+      "guestCount": 8,
+      "familyName": "Bhatia-Contingent"
+    }
+  },
+  {
+    "scenarioId": "S05",
+    "type": "ADDITIONAL_WHEELCHAIR",
+    "name": "1 additional wheelchair guest",
+    "description": "1 guest requires wheelchair-accessible seating + caregiver",
+    "params": {
+      "wheelchairCount": 1,
+      "withCaregiver": true
+    }
+  },
+  {
+    "scenarioId": "S06",
+    "type": "ADDITIONAL_WHEELCHAIR",
+    "name": "2 additional wheelchair guests",
+    "description": "2 guests require wheelchair-accessible seating",
+    "params": {
+      "wheelchairCount": 2,
+      "withCaregiver": false
+    }
+  },
+  {
+    "scenarioId": "S07",
+    "type": "HEATER_FAILURE",
+    "name": "Heater H1 failure",
+    "description": "Warm zone H1 heater malfunctions before dinner",
+    "params": {
+      "zoneId": "H1"
+    }
+  },
+  {
+    "scenarioId": "S08",
+    "type": "HEATER_FAILURE",
+    "name": "Heater H2 failure",
+    "description": "Warm zone H2 heater malfunctions before dinner",
+    "params": {
+      "zoneId": "H2"
+    }
+  },
+  {
+    "scenarioId": "S09",
+    "type": "TABLE_UNAVAILABLE",
+    "name": "Table T01 unavailable",
+    "description": "Table T01 damaged / blocked by catering",
+    "params": {
+      "tableId": "T01"
+    }
+  },
+  {
+    "scenarioId": "S10",
+    "type": "TABLE_UNAVAILABLE",
+    "name": "Table T21 unavailable",
+    "description": "Table T21 removed for stage equipment",
+    "params": {
+      "tableId": "T21"
+    }
+  },
+  {
+    "scenarioId": "S11",
+    "type": "FAMILY_CANCELLATION",
+    "name": "Family cancellation (5 guests)",
+    "description": "A family of ~5 guests cancels last minute",
+    "params": {
+      "cancelCount": 5
+    }
+  },
+  {
+    "scenarioId": "S12",
+    "type": "NEW_SEPARATION",
+    "name": "New guest separation requirement",
+    "description": "Two guests must not share a table",
+    "params": {
+      "pairOffset": 0
+    }
+  },
+  {
+    "scenarioId": "S13",
+    "type": "COMBINED",
+    "name": "Combined: 4 guests + Heater H1 failure",
+    "description": "4 unexpected guests arrive while warm zone H1 fails",
+    "params": {},
+    "subScenarios": [
+      {
+        "scenarioId": "S13a",
+        "type": "UNEXPECTED_FAMILY",
+        "name": "4 extra guests",
+        "params": {
+          "guestCount": 4,
+          "familyName": "Verma-Late"
+        }
+      },
+      {
+        "scenarioId": "S13b",
+        "type": "HEATER_FAILURE",
+        "name": "H1 failure",
+        "params": {
+          "zoneId": "H1"
+        }
+      }
+    ]
+  },
+  {
+    "scenarioId": "S14",
+    "type": "COMBINED",
+    "name": "Combined: 1 wheelchair + Table T15 unavailable",
+    "description": "1 extra wheelchair guest arrives while Table T15 becomes unavailable",
+    "params": {},
+    "subScenarios": [
+      {
+        "scenarioId": "S14a",
+        "type": "ADDITIONAL_WHEELCHAIR",
+        "name": "1 wheelchair guest",
+        "params": {
+          "wheelchairCount": 1,
+          "withCaregiver": true
+        }
+      },
+      {
+        "scenarioId": "S14b",
+        "type": "TABLE_UNAVAILABLE",
+        "name": "T15 unavailable",
+        "params": {
+          "tableId": "T15"
+        }
+      }
+    ]
+  }
+]

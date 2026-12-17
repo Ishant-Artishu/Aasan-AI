@@ -1,0 +1,139 @@
+[
+  {
+    "scenarioId": "U01",
+    "type": "UNEXPECTED_FAMILY",
+    "name": "Unseen: Family of 3 arrives",
+    "description": "3 unannounced guests arrive",
+    "params": {
+      "guestCount": 3,
+      "familyName": "Desai-Unseen"
+    }
+  },
+  {
+    "scenarioId": "U02",
+    "type": "UNEXPECTED_FAMILY",
+    "name": "Unseen: Family of 5 arrives",
+    "description": "5 unannounced guests arrive",
+    "params": {
+      "guestCount": 5,
+      "familyName": "Nair-Unseen"
+    }
+  },
+  {
+    "scenarioId": "U03",
+    "type": "UNEXPECTED_FAMILY",
+    "name": "Unseen: Family of 7 arrives",
+    "description": "7 unannounced guests arrive",
+    "params": {
+      "guestCount": 7,
+      "familyName": "Chauhan-Unseen"
+    }
+  },
+  {
+    "scenarioId": "U04",
+    "type": "HEATER_FAILURE",
+    "name": "Unseen: Heater H3 failure",
+    "description": "Warm zone H3 goes offline",
+    "params": {
+      "zoneId": "H3"
+    }
+  },
+  {
+    "scenarioId": "U05",
+    "type": "TABLE_UNAVAILABLE",
+    "name": "Unseen: Table T10 unavailable",
+    "description": "Accessible table T10 blocked",
+    "params": {
+      "tableId": "T10"
+    }
+  },
+  {
+    "scenarioId": "U06",
+    "type": "TABLE_UNAVAILABLE",
+    "name": "Unseen: Table T35 unavailable",
+    "description": "Rear table T35 blocked",
+    "params": {
+      "tableId": "T35"
+    }
+  },
+  {
+    "scenarioId": "U07",
+    "type": "ADDITIONAL_WHEELCHAIR",
+    "name": "Unseen: 2 wheelchair + caregiver",
+    "description": "2 wheelchair guests with caregivers",
+    "params": {
+      "wheelchairCount": 2,
+      "withCaregiver": true
+    }
+  },
+  {
+    "scenarioId": "U08",
+    "type": "NEW_SEPARATION",
+    "name": "Unseen: New separation pair #2",
+    "description": "Newly requested guest separation",
+    "params": {
+      "pairOffset": 3
+    }
+  },
+  {
+    "scenarioId": "U09",
+    "type": "COMBINED",
+    "name": "Unseen Combined: 6 guests + H3 failure",
+    "description": "6 unexpected guests + Heater H3 failure",
+    "params": {},
+    "subScenarios": [
+      {
+        "scenarioId": "U09a",
+        "type": "UNEXPECTED_FAMILY",
+        "name": "6 extra guests",
+        "params": {
+          "guestCount": 6,
+          "familyName": "Rathore-Unseen"
+        }
+      },
+      {
+        "scenarioId": "U09b",
+        "type": "HEATER_FAILURE",
+        "name": "H3 failure",
+        "params": {
+          "zoneId": "H3"
+        }
+      }
+    ]
+  },
+  {
+    "scenarioId": "U10",
+    "type": "COMBINED",
+    "name": "Unseen Combined: 3 guests + 1 wheelchair + T24 unavailable",
+    "description": "Triple disruption stress test",
+    "params": {},
+    "subScenarios": [
+      {
+        "scenarioId": "U10a",
+        "type": "UNEXPECTED_FAMILY",
+        "name": "3 extra guests",
+        "params": {
+          "guestCount": 3,
+          "familyName": "Menon-Unseen"
+        }
+      },
+      {
+        "scenarioId": "U10b",
+        "type": "ADDITIONAL_WHEELCHAIR",
+        "name": "1 wheelchair guest",
+        "params": {
+          "wheelchairCount": 1,
+          "withCaregiver": false
+        }
+      },
+      {
+        "scenarioId": "U10c",
+        "type": "TABLE_UNAVAILABLE",
+        "name": "T24 unavailable",
+        "params": {
+          "tableId": "T24"
+        }
+      }
+    ]
+  }
+]
