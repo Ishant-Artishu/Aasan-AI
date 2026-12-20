@@ -110,9 +110,3 @@ npm --prefix frontend run build
 ```
 
 The [experiment guide](docs/EXPERIMENTS.md) includes the opt-in 400-guest workflow test and instructions for replaying both sets of held-out cases. Solver time limits can change results across runs.
-
-## Source and credits
-
-This AWS edition builds on the original local AASAN AI application by the **AASAN AI Contributors**. The [original source revision](https://github.com/Ishant-Artishu/Aasan-AI/tree/bd0c54864ed8c838433030a4b961e48cb4b8689a) contains the solver, validator, resilience simulator, coordinator rules, guest datasets and React application. The cloud edition adds deployment infrastructure, authenticated jobs, comparison tools, the guided tour and Bedrock briefings.
-
-ChatGPT and Codex assisted with implementation, testing and documentation. See [credits and dependency sources](CREDITS.md) and the [MIT license](LICENSE).
