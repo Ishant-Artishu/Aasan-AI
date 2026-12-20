@@ -1,3 +1,4 @@
+import { Briefing } from './Briefing'
 import React, { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { CheckCircle2, Sparkles, ShieldAlert, X } from 'lucide-react'
@@ -110,9 +111,10 @@ export const AiCoordinatorDrawer: React.FC<{
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
+          <Briefing eventId={eventId} />
           <div className="rounded-lg border border-gold/30 bg-white p-3">
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-burgundy">
-              Natural-Language Instruction
+              Instruction translator · rules
             </label>
             <textarea
               value={instruction}

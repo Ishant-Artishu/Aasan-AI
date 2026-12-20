@@ -1,0 +1,5 @@
+ortools==9.15.6755
+fastapi==0.168.3
+pydantic==2.14.4
+mangum==0.22.0
+boto3==1.45.5

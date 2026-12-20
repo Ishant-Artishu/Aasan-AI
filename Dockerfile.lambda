@@ -1,0 +1,9 @@
+FROM public.ecr.aws/lambda/python:3.12
+ENV AASAN_CLOUD=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+RUN dnf install -y libgomp libstdc++ && dnf clean all
+COPY backend/requirements-cloud.txt /tmp/requirements.txt
+RUN python -m pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements.txt --target "${LAMBDA_TASK_ROOT}"
+COPY backend/src/ ./backend/src/
+COPY datasets/ ./datasets/
+RUN python -c "from backend.src.cloud.handlers import api_handler, worker_handler"
+CMD ["backend.src.cloud.handlers.api_handler"]

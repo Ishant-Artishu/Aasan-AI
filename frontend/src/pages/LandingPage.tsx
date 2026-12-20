@@ -98,7 +98,7 @@ export const LandingPage: React.FC = () => {
 
             {demoMutation.isError && (
               <p className="text-xs text-critical">
-                Could not reach local backend API ({String(demoMutation.error)}). Ensure FastAPI is running on port 8000.
+                Could not open the sample event. {String(demoMutation.error)}
               </p>
             )}
 
@@ -124,7 +124,7 @@ export const LandingPage: React.FC = () => {
               <div className="mb-4 flex items-center justify-between">
                 <div>
                   <h2 className="font-serif text-lg font-semibold text-burgundy">
-                    Two Identical Weddings — Live Preview
+                    Two Identical Weddings — Live Preview (illustration)
                   </h2>
                   <p className="text-xs text-charcoal/70">
                     Same 30 seats, same 24 guests, same sudden arrival of 4 relatives

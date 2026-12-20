@@ -3,6 +3,8 @@
 ## Central Hypothesis
 > Strategically distributing spare seating capacity can improve disruption recovery without increasing the number of available seats.
 
+The default run evaluates A, B, C, D and F. The implementation also supports E when requested. Each candidate shares the same room capacity. A solver timeout can leave a candidate unresolved.
+
 ## Algorithm Phases
 
 1. **Phase 1 — Initial Feasibility**:
@@ -25,8 +27,8 @@
    1. Preserve all hard constraints (capacity, accessibility, caregivers, separations, mandatory thermal).
    2. Accommodate all confirmed & arriving guests where feasible.
    3. Preserve all locked assignments (`locked == True`).
-   4. Strictly minimize existing guest table relocations `M = sum_{g in G_existing} (1 - x[g, t_old])`.
-   5. Subject to `M <= M_best`, minimize optional preference degradation.
+   4. Minimize existing guest table relocations `M = sum_{g in G_existing} (1 - x[g, t_old])`.
+   5. When time remains, minimize optional preference degradation subject to `M <= M_best`. A feasible result may still be short of a proven optimum.
 
 5. **Phase 5 — Resilience Scoring**:
    For relocation budget `K`:
@@ -36,7 +38,7 @@
 6. **Phase 6 — Candidate Selection**:
    Ranks feasible candidates lexicographically by:
    1. Verified scenario count (descending)
-   2. Worst-case guest relocation (ascending)
+   2. Worst-case guest relocation among verified cases (ascending)
    3. Mean relocation across verified scenarios (ascending)
    4. Initial preference cost (ascending)
    5. Optimization runtime (ascending)

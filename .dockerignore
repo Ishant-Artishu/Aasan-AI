@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/src/
+!backend/src/**
+!backend/requirements-cloud.txt
+!datasets/
+!datasets/generator.py
+!datasets/synthetic_guests.csv
+!datasets/venue.json
+**/__pycache__/
+**/*.pyc
+**/.env*

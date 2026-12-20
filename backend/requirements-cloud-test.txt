@@ -1,0 +1,4 @@
+-r requirements-cloud.txt
+moto[dynamodb,s3,stepfunctions]==5.2.7
+pytest>=8
+httpx>=0.27
