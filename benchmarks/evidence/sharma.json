@@ -1,0 +1,14 @@
+{
+  "schema":"aasan-comparison-1",
+  "source":"Transcribed from the Sharma dashboard and comparison screenshots in docs/assets. Verified counts are from the table. Per-case moves are read from integer bar heights. This is not the signed-in certificate.",
+  "guests":400, "seats":420, "k":5,
+  "conventional":{"verifiedScenarios":7,"totalScenarios":11,"failedScenarios":4,"unverifiedScenarios":0,"initialPreferenceCost":2972,"planningLatencyMs":20342,"meanRecoveryMs":2722.5},
+  "rapid":{"verifiedScenarios":9,"totalScenarios":11,"failedScenarios":2,"unverifiedScenarios":0,"initialPreferenceCost":7606,"planningLatencyMs":5390,"meanRecoveryMs":2706.6},
+  "sharedVerified":{"count":7,"before":10,"after":6},
+  "observations":[
+    ["Family of 2",0,0],["Family of 4",0,1],["Family of 6",3,3],
+    ["One wheelchair guest",2,0],["Two wheelchair guests",4,1],["H1 failure",7,3],
+    ["T01 closure",10,10],["Family cancellation",0,0],["New separation",1,1],
+    ["Three arrivals and H1 failure",7,2],["Wheelchair guest and T01 closure",12,12]
+  ]
+}

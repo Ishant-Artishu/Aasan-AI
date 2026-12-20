@@ -34,3 +34,7 @@ Base URL: `http://127.0.0.1:8000` (proxied via `/api` in Vite dev server)
 | `POST` | `/events/{eventId}/recovery/commit` | Commit approved recovery with optimistic locking |
 | `POST` | `/events/{eventId}/ai/interpret` | Translate English/Hindi/Hinglish instructions into guarded proposals |
 | `GET` | `/events/{eventId}/audits` | Retrieve event mutation & publication audit trail |
+
+## AWS-only briefing endpoint
+
+The deployed HTTP API also exposes `POST /briefing` through a separate Lambda. It requires a Cognito access token, accepts only validated summary fields and returns a draft. See the [request schema](../frontend/src/services/briefing.ts) and [Lambda handler](../infrastructure/briefing.py). Local FastAPI does not serve this endpoint.

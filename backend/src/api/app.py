@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any, Optional
 
 from fastapi import FastAPI, HTTPException, Request, status
@@ -40,8 +41,8 @@ class ImportCsvRequest(BaseModel):
 class GeneratePlanRequest(BaseModel):
     mode: str = "RAPID"
     strategies: Optional[list[ReserveStrategy]] = None
-    candidateTimeLimit: float = 5.0
-    scenarioTimeLimit: float = 3.0
+    candidateTimeLimit: float = Field(5.0, gt=0, le=20)
+    scenarioTimeLimit: float = Field(3.0, gt=0, le=15)
 
 
 class PublishPlanRequest(BaseModel):
@@ -67,10 +68,14 @@ class AiInterpretRequest(BaseModel):
     instruction: str = Field(..., min_length=1)
 
 
-def create_app(repo: LocalEventRepository | None = None) -> FastAPI:
+def create_app(repo: LocalEventRepository | None = None, *, cloud=False) -> FastAPI:
     repository = repo or LocalEventRepository()
     event_svc = EventService(repository)
-    opt_svc = OptimizationService(repository)
+    if cloud:
+        from ..cloud.jobs import CloudOptimization
+        opt_svc = CloudOptimization(repository)
+    else:
+        opt_svc = OptimizationService(repository)
     ai_coord = AiWeddingCoordinator()
 
     app = FastAPI(
@@ -78,13 +83,14 @@ def create_app(repo: LocalEventRepository | None = None) -> FastAPI:
         version="1.0.0",
         description="Local REST API for RAPID CP-SAT optimization, parallel resilience verification, and live recovery.",
     )
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
+    if not cloud:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=["*"],
+            allow_credentials=True,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
 
     def handle_err(exc: Exception) -> HTTPException:
         if isinstance(exc, NotFoundError):
@@ -95,10 +101,12 @@ def create_app(repo: LocalEventRepository | None = None) -> FastAPI:
             return HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail={"errors": exc.errors})
         if isinstance(exc, ValueError):
             return HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
-        return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
+        return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Server error" if cloud else str(exc))
 
     @app.get("/")
     def root() -> dict[str, Any]:
+        if cloud:
+            return {"status": "ok", "service": "AASAN AI"}
         return {
             "service": "AASAN AI Backend API",
             "status": "ok",
@@ -386,4 +394,4 @@ def create_app(repo: LocalEventRepository | None = None) -> FastAPI:
     return app
 
 
-app = create_app()
+app = None if os.getenv("AASAN_CLOUD") == "1" else create_app()

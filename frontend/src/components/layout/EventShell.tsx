@@ -1,3 +1,4 @@
+import { StudioGuide } from '../StudioGuide'
 import React, { useEffect } from 'react'
 import { Link, NavLink, Outlet, useParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -32,7 +33,7 @@ export const EventShell: React.FC = () => {
     enabled: Boolean(activeJobId),
     refetchInterval: (query) => {
       const state = query.state.data?.state
-      return state === 'COMPLETED' || state === 'FAILED' ? false : 750
+      return state === 'COMPLETED' || state === 'FAILED' ? false : 2000
     },
   })
 
@@ -40,6 +41,7 @@ export const EventShell: React.FC = () => {
     if (job && (job.state === 'COMPLETED' || job.state === 'FAILED')) {
       queryClient.invalidateQueries({ queryKey: ['event', eventId] })
       queryClient.invalidateQueries({ queryKey: ['guests', eventId] })
+      queryClient.invalidateQueries({ queryKey: ['plan-detail', eventId] })
       queryClient.invalidateQueries({ queryKey: ['certificates', eventId] })
       queryClient.invalidateQueries({ queryKey: ['comparison', eventId] })
       const timer = setTimeout(() => setActiveJobId(null), 3500)
@@ -91,6 +93,7 @@ export const EventShell: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <StudioGuide eventId={eventId} disabled={!!activeJobId} />
             {dashboard?.activePlan?.resilienceScore !== null &&
               dashboard?.activePlan?.resilienceScore !== undefined && (
                 <Badge variant="gold" className="hidden sm:inline-flex bg-burgundy-dark text-gold-light border-gold/50">

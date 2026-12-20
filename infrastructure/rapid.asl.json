@@ -1,0 +1,154 @@
+{
+  "StartAt": "Prepare",
+  "States": {
+    "Prepare": {
+      "Type": "Task",
+      "Resource": "${WorkerArn}",
+      "Parameters": {
+        "op": "prepare",
+        "owner.$": "$.owner",
+        "job.$": "$.job",
+        "request.$": "$.request"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": null,
+          "Next": "RecordFailure"
+        }
+      ],
+      "ResultPath": "$.batch",
+      "Next": "TestScenarios"
+    },
+    "TestScenarios": {
+      "Type": "Map",
+      "ItemsPath": "$.batch.tasks",
+      "MaxConcurrency": 4,
+      "ItemSelector": {
+        "op": "evaluate",
+        "owner.$": "$.owner",
+        "data.$": "$.batch.data",
+        "pair.$": "$$.Map.Item.Value"
+      },
+      "ItemProcessor": {
+        "ProcessorConfig": {
+          "Mode": "INLINE"
+        },
+        "StartAt": "Evaluate",
+        "States": {
+          "Evaluate": {
+            "Type": "Task",
+            "Resource": "${WorkerArn}",
+            "Retry": [
+              {
+                "ErrorEquals": [
+                  "Lambda.ServiceException",
+                  "Lambda.AWSLambdaException",
+                  "Lambda.SdkClientException",
+                  "Lambda.TooManyRequestsException"
+                ],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 3,
+                "BackoffRate": 2
+              }
+            ],
+            "End": true
+          }
+        }
+      },
+      "ResultPath": "$.results",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": null,
+          "Next": "RecordFailure"
+        }
+      ],
+      "Next": "VerifyAndSave"
+    },
+    "VerifyAndSave": {
+      "Type": "Task",
+      "Resource": "${WorkerArn}",
+      "Parameters": {
+        "op": "finish",
+        "owner.$": "$.owner",
+        "job.$": "$.job",
+        "request.$": "$.request",
+        "batch.$": "$.batch",
+        "results.$": "$.results"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "ResultPath": null,
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": null,
+          "Next": "RecordFailure"
+        }
+      ],
+      "Next": "Done"
+    },
+    "Done": {
+      "Type": "Succeed"
+    },
+    "RecordFailure": {
+      "Type": "Task",
+      "Resource": "${WorkerArn}",
+      "Parameters": {
+        "op": "fail",
+        "owner.$": "$.owner",
+        "job.$": "$.job"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "ResultPath": null,
+      "Next": "Failed"
+    },
+    "Failed": {
+      "Type": "Fail",
+      "Error": "AasanWorkflowFailed"
+    }
+  }
+}

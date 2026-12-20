@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100" role="img" aria-labelledby="title desc">
+<title id="title">AASAN AI on AWS</title><desc id="desc">Amplify serves the app to the organizer. Cognito signs them in. API Gateway routes event requests to FastAPI and briefing requests to a dedicated Lambda. Step Functions runs solver tasks on a worker Lambda. The API and worker share DynamoDB and S3. Only the briefing function calls Nova Lite.</desc>
+<defs>
+<marker id="m802F46" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#802F46"/></marker>
+<marker id="m076D62" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#076D62"/></marker>
+<marker id="m375B87" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#375B87"/></marker>
+<marker id="m8D5615" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#8D5615"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1100" rx="0" fill="#FAF7F0" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="146" rx="0" fill="#692536" stroke="none" stroke-width="2"/>
+<text x="64" y="47" fill="#FFD991" font-size="19" font-weight="700" text-anchor="start" letter-spacing="2.2" font-family="Arial, Liberation Sans, sans-serif">AASAN AI     /     SYSTEM ARCHITECTURE</text>
+<text x="62" y="111" fill="#fffaf2" font-size="54" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Georgia, Liberation Serif, serif">How a wedding plan runs on AWS</text>
+<text x="1535" y="62" fill="#FFD991" font-size="19" font-weight="600" text-anchor="end" letter-spacing="1.7" font-family="Arial, Liberation Sans, sans-serif">SYDNEY    /    ap-southeast-2</text>
+<text x="1535" y="107" fill="white" font-size="23" font-weight="400" text-anchor="end" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">400 guests    ·    420 seats    ·    42 tables</text>
+<rect x="64" y="186" width="396" height="133" rx="16" fill="#FFF" stroke="#DECBD1" stroke-width="2"/>
+<path transform="translate(85 207)" stroke="#802F46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M2 27L15 4l4 7-9 16zM14 27l7-12 7 12h-7l-1-2"/>
+<text x="132" y="232" fill="#802F46" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Amplify Hosting</text>
+<text x="87" y="270" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Serves the production build</text>
+<text x="87" y="298" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">React, TypeScript and Vite</text>
+<rect x="602" y="186" width="396" height="133" rx="16" fill="#FFF" stroke="#DECBD1" stroke-width="2"/>
+<path transform="translate(623 207)" stroke="#802F46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 4h22q3 0 3 3v18q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M2 11h28M7 7.5h.1M11 7.5h.1M8 17h6v5H8zM18 17h6M18 22h4"/>
+<text x="670" y="232" fill="#802F46" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Organizer browser</text>
+<text x="625" y="270" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Renders the interactive venue</text>
+<text x="625" y="298" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Submits jobs and polls for results</text>
+<rect x="1140" y="186" width="396" height="133" rx="16" fill="#FFF" stroke="#DECBD1" stroke-width="2"/>
+<path transform="translate(1161 207)" stroke="#802F46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M16 2l12 5v8c0 7-5 12-12 15C9 27 4 22 4 15V7zM10 16l4 4 8-9"/>
+<text x="1208" y="232" fill="#802F46" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Amazon Cognito</text>
+<text x="1163" y="270" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Signs in invited organizers</text>
+<text x="1163" y="298" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Issues the access token</text>
+<path d="M460 258H598" stroke="#802F46" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m802F46)" />
+<text x="531" y="242" fill="#802F46" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Assets</text>
+<path d="M1002 258H1136" stroke="#802F46" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m802F46)" marker-start="url(#m802F46)"/>
+<text x="1069" y="242" fill="#802F46" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Sign-in</text>
+<path d="M800 323V390" stroke="#802F46" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m802F46)" marker-start="url(#m802F46)"/>
+<text x="819" y="363" fill="#802F46" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">HTTPS + access token</text>
+<rect x="64" y="394" width="396" height="133" rx="16" fill="#FFF" stroke="#B7DAD3" stroke-width="2"/>
+<path transform="translate(85 415)" stroke="#076D62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M6 4h8l10 22h5M17 11L8 28H2l11-20"/>
+<text x="132" y="440" fill="#076D62" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">API Lambda</text>
+<text x="87" y="478" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">FastAPI handles event requests</text>
+<text x="87" y="506" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Returns a job ID for long runs</text>
+<rect x="602" y="394" width="396" height="133" rx="16" fill="#FFF" stroke="#DECBD1" stroke-width="2"/>
+<path transform="translate(623 415)" stroke="#802F46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M9 4H4v24h5M23 4h5v24h-5M9 16h14m-5-5 5 5-5 5"/>
+<text x="670" y="440" fill="#802F46" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">API Gateway</text>
+<text x="625" y="478" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Validates the organizer JWT</text>
+<text x="625" y="506" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Routes by method and path</text>
+<rect x="1140" y="394" width="396" height="133" rx="16" fill="#FFF" stroke="#C7D3E2" stroke-width="2"/>
+<path transform="translate(1161 415)" stroke="#375B87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M6 4h8l10 22h5M17 11L8 28H2l11-20"/>
+<text x="1208" y="440" fill="#375B87" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Briefing Lambda</text>
+<text x="1163" y="478" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Checks the summary fields</text>
+<text x="1163" y="506" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">No event storage permissions</text>
+<path d="M602 465H464" stroke="#076D62" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m076D62)" />
+<text x="531" y="448" fill="#076D62" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Events / jobs</text>
+<path d="M998 465H1136" stroke="#375B87" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m375B87)" />
+<text x="1069" y="448" fill="#375B87" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">/briefing</text>
+<path d="M262 527V606" stroke="#076D62" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m076D62)" />
+<text x="278" y="575" fill="#076D62" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Start execution</text>
+<path d="M1338 527V606" stroke="#375B87" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m375B87)" />
+<text x="1357" y="575" fill="#375B87" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Converse</text>
+<rect x="64" y="610" width="396" height="133" rx="16" fill="#FFF" stroke="#B7DAD3" stroke-width="2"/>
+<path transform="translate(85 631)" stroke="#076D62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M2 12h8v8H2zM21 3h9v8h-9zM21 21h9v8h-9zM10 16h5V7h6M15 16v9h6"/>
+<text x="132" y="656" fill="#076D62" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Step Functions</text>
+<text x="87" y="694" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Schedules candidate tests</text>
+<text x="87" y="722" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Up to four evaluations at once</text>
+<rect x="602" y="610" width="396" height="133" rx="16" fill="#FFF" stroke="#B7DAD3" stroke-width="2"/>
+<path transform="translate(623 631)" stroke="#076D62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M6 4h8l10 22h5M17 11L8 28H2l11-20"/>
+<text x="670" y="656" fill="#076D62" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Worker Lambda</text>
+<text x="625" y="694" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Runs OR-Tools CP-SAT</text>
+<text x="625" y="722" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Validates plans and saves results</text>
+<rect x="1140" y="610" width="396" height="133" rx="16" fill="#FFF" stroke="#C7D3E2" stroke-width="2"/>
+<path transform="translate(1161 631)" stroke="#375B87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M12 3c0 9-4 12-10 13 7 1 10 5 10 13 1-8 4-12 11-13C16 15 13 12 12 3zM25 2v9M21 6h8M26 21v7M23 24h6"/>
+<text x="1208" y="656" fill="#375B87" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Amazon Bedrock</text>
+<text x="1163" y="694" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Nova Lite drafts a briefing</text>
+<text x="1163" y="722" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">English, Hindi or Hinglish</text>
+<path d="M460 678H598" stroke="#076D62" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m076D62)" />
+<text x="531" y="660" fill="#076D62" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Invoke</text>
+<rect x="44" y="805" width="974" height="205" rx="18" fill="#E6F1EC" stroke="#C2DCD1" stroke-width="2"/>
+<path d="M64 465H24V891H41" stroke="#076D62" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m076D62)" />
+<path d="M800 743V801" stroke="#076D62" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#m076D62)" />
+<text x="66" y="836" fill="#076D62" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.7" font-family="Arial, Liberation Sans, sans-serif">SHARED STORAGE     /     API AND WORKER</text>
+<rect x="64" y="852" width="396" height="133" rx="16" fill="#FFF" stroke="#B7DAD3" stroke-width="2"/>
+<path transform="translate(85 873)" stroke="#076D62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M4 7a12 5 0 1 0 24 0a12 5 0 1 0-24 0M4 7v18a12 5 0 0 0 24 0V7M4 16a12 5 0 0 0 24 0"/>
+<text x="132" y="898" fill="#076D62" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">DynamoDB</text>
+<text x="87" y="936" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Tracks jobs and event versions</text>
+<text x="87" y="964" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Conditional writes guard updates</text>
+<rect x="602" y="852" width="396" height="133" rx="16" fill="#FFF" stroke="#B7DAD3" stroke-width="2"/>
+<path transform="translate(623 873)" stroke="#076D62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M3 6a13 4 0 1 0 26 0A13 4 0 1 0 3 6M3 6l4 21q9 4 18 0l4-21M9 15q7 10 14 0"/>
+<text x="670" y="898" fill="#076D62" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Amazon S3</text>
+<text x="625" y="936" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Stores compressed snapshots</text>
+<text x="625" y="964" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Job inputs and scenario outputs</text>
+<text x="1140" y="836" fill="#8D5615" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.8" font-family="Arial, Liberation Sans, sans-serif">FUNCTION LOGS</text>
+<rect x="1140" y="852" width="396" height="133" rx="16" fill="#FFF" stroke="#DACDB8" stroke-width="2"/>
+<path transform="translate(1161 873)" stroke="#8D5615" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M3 4v24h26M8 21l6-9 6 6 9-13"/>
+<text x="1208" y="898" fill="#8D5615" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">CloudWatch Logs</text>
+<text x="1163" y="936" fill="#261F28" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">API, worker and briefing logs</text>
+<text x="1163" y="964" fill="#554F58" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">Seven-day retention</text>
+<rect x="64" y="1032" width="1472" height="2" rx="0" fill="#DDD4C8" stroke="none" stroke-width="2"/>
+<text x="64" y="1074" fill="#692536" font-size="18" font-weight="700" text-anchor="start" letter-spacing="2" font-family="Arial, Liberation Sans, sans-serif">DEPLOYMENT</text>
+<text x="243" y="1074" fill="#554F58" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Arial, Liberation Sans, sans-serif">AWS SAM and CloudFormation provision the stack. Amazon ECR stores the API and worker images.</text>
+</svg>

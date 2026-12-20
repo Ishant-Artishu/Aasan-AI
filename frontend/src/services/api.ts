@@ -1,3 +1,5 @@
+import type { BriefInput, Draft } from './briefing'
+import { accessToken, protectedStudio, signOut } from './session'
 import type {
   AiInterpretResponse,
   ComparisonResult,
@@ -16,10 +18,17 @@ import type {
 const BASE_URL = import.meta.env.VITE_API_URL || '/api'
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = accessToken()
+  if (protectedStudio && !token) {
+    signOut()
+    throw new Error('Please sign in again.')
+  }
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) },
     ...init,
+    headers: { 'Content-Type': 'application/json', ...(init?.headers || {}),
+      ...(token ? { Authorization: 'Bearer ' + token } : {}) },
   })
+  if (protectedStudio && res.status === 401) signOut()
   if (!res.ok) {
     let detail = `HTTP ${res.status}`
     try {
@@ -80,10 +89,10 @@ export const api = {
   deleteConstraint: (eventId: string, constraintId: string) =>
     apiFetch<EventMeta>(`/events/${eventId}/constraints/${constraintId}`, { method: 'DELETE' }),
 
-  generatePlan: (eventId: string, mode = 'RAPID') =>
+  generatePlan: (eventId: string, mode = 'RAPID', candidateTimeLimit?: number) =>
     apiFetch<JobStatus>(`/events/${eventId}/plans/generate`, {
       method: 'POST',
-      body: JSON.stringify({ mode }),
+      body: JSON.stringify({ mode, candidateTimeLimit }),
     }),
   getPlan: (eventId: string, planId: string) =>
     apiFetch<{ plan: SeatingPlan; simulationResults: ScenarioResult[] }>(
@@ -133,6 +142,13 @@ export const api = {
       `/events/${eventId}/recovery/commit`,
       { method: 'POST', body: JSON.stringify({ scenario, expectedVersion }) }
     ),
+
+  draftBrief: async (request: BriefInput) => {
+    const result = await apiFetch<Draft>('/briefing', { method:'POST', body: JSON.stringify(request) })
+    if (result.provider!=='Amazon Bedrock' || result.model!=='amazon.nova-lite-v1:0' ||
+        typeof result.text!=='string' || !result.text.trim()) throw new Error('Invalid model response.')
+    return result
+  },
 
   interpretAi: (eventId: string, instruction: string) =>
     apiFetch<AiInterpretResponse>(`/events/${eventId}/ai/interpret`, {

@@ -12,6 +12,8 @@ import {
   YAxis,
 } from 'recharts'
 import { AlertCircle, CheckCircle2, FlaskConical, Play, Scale, ShieldAlert } from 'lucide-react'
+import { BudgetAdvisor } from '../components/BudgetAdvisor'
+import { buildComparison } from '../services/comparison'
 import { api } from '../services/api'
 import { useUiStore } from '../stores/useEventStore'
 import type { ResilienceContract, ScenarioResult } from '../types/aasaan'
@@ -20,7 +22,7 @@ import { Badge, Card } from '../components/ui/Card'
 export const ResilienceLab: React.FC = () => {
   const { eventId = '' } = useParams()
   const queryClient = useQueryClient()
-  const { setActiveJobId } = useUiStore()
+  const { activeJobId, setActiveJobId } = useUiStore()
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'VERIFIED' | 'FAILED' | 'UNVERIFIED'>('ALL')
   const [selectedScenario, setSelectedScenario] = useState<ScenarioResult | null>(null)
   const [contractDraft, setContractDraft] = useState<Partial<ResilienceContract>>({})
@@ -65,19 +67,42 @@ export const ResilienceLab: React.FC = () => {
     onSuccess: (job) => setActiveJobId(job.jobId),
   })
 
+  const [step, setStep] = useState('')
+  const compare = useMutation({
+    mutationFn: () => {
+      if (!dash) throw new Error('Load the event before comparing.')
+      return buildComparison(dash, setStep)
+    },
+    retry: false,
+    onSuccess: result => {
+      queryClient.setQueryData(['event', result.event.eventId], result)
+      setSelectedScenario(null)
+      queryClient.invalidateQueries({ queryKey: ['plan-detail', result.event.eventId] })
+      queryClient.invalidateQueries({ queryKey: ['certificates', result.event.eventId] })
+    },
+    onError: () => queryClient.invalidateQueries({ queryKey: ['event', eventId] }),
+  })
+  const busy = !!activeJobId || generateRapidMut.isPending || saveAndRunMut.isPending || compare.isPending
+  const changed = !!dash && JSON.stringify(dash.contract) !== JSON.stringify(contractDraft)
+  const candidates = (dash?.plans ?? []).filter(p => p.inputVersion === dash?.event.inputVersion)
+  const latest = candidates.filter((p, i) =>
+    candidates.findIndex(v => v.strategyName === p.strategyName) === i)
   const scenarioResults = planDetail?.simulationResults || []
   const filteredResults = scenarioResults.filter((r) =>
     filterStatus === 'ALL' ? true : r.verificationStatus === filterStatus
   )
-  const comp = dash?.comparison
+  const comp = dash?.comparison && dash.comparison.aasan.planId === dash.activePlan?.planId &&
+    dash.comparison.conventional.planId === dash.event.conventionalPlanId ? dash.comparison : null
+  const incomplete = comp && (comp.aasan.unverifiedScenarios || comp.conventional.unverifiedScenarios)
+  const identical = comp && comp.aasan.planId === comp.conventional.planId
 
   const chartData =
     comp?.aasanResults.map((ar) => {
       const cr = comp.conventionalResults.find((c) => c.scenarioId === ar.scenarioId)
       return {
         name: ar.scenarioId,
-        AASAN: ar.movedGuests ?? 0,
-        Conventional: cr?.movedGuests ?? 0,
+        AASAN: ar.movedGuests,
+        Conventional: cr?.movedGuests ?? null,
       }
     }) || []
 
@@ -100,7 +125,7 @@ export const ResilienceLab: React.FC = () => {
           <button
             type="button"
             onClick={() => generateRapidMut.mutate()}
-            disabled={generateRapidMut.isPending}
+            disabled={busy}
             className="inline-flex items-center gap-1.5 rounded-lg border border-burgundy/40 bg-white px-4 py-2 text-xs font-semibold text-burgundy hover:bg-ivory-dark"
           >
             Re-run Full RAPID Candidates
@@ -108,7 +133,7 @@ export const ResilienceLab: React.FC = () => {
           <button
             type="button"
             onClick={() => saveAndRunMut.mutate()}
-            disabled={saveAndRunMut.isPending}
+            disabled={busy}
             className="inline-flex items-center gap-1.5 rounded-lg bg-burgundy px-4 py-2 text-xs font-semibold text-ivory hover:bg-burgundy-dark"
           >
             <Play className="h-3.5 w-3.5" />
@@ -122,7 +147,7 @@ export const ResilienceLab: React.FC = () => {
         {/* Left: Contract Parameters */}
         <Card className="space-y-4 p-5 lg:col-span-4">
           <h3 className="font-serif text-base font-semibold text-burgundy">Seating Resilience Contract</h3>
-          <div className="space-y-3 text-xs">
+          <fieldset disabled={busy} className="space-y-3 text-xs">
             <label className="flex items-center justify-between">
               <span>Max Unexpected Family Size</span>
               <input
@@ -150,7 +175,7 @@ export const ResilienceLab: React.FC = () => {
               />
             </label>
             <label className="flex items-center justify-between">
-              <span>Heated-Zone Failures Tolerated</span>
+              <span>Individual heater outages to test</span>
               <input
                 type="number"
                 min={0}
@@ -163,7 +188,7 @@ export const ResilienceLab: React.FC = () => {
               />
             </label>
             <label className="flex items-center justify-between">
-              <span>Table Failures Tolerated</span>
+              <span>Individual table closures to test</span>
               <input
                 type="number"
                 min={0}
@@ -199,16 +224,16 @@ export const ResilienceLab: React.FC = () => {
                 className="h-4 w-4 accent-burgundy"
               />
             </label>
-          </div>
+          </fieldset>
 
           {/* Candidate Strategies Evaluated */}
-          {dash?.plans && dash.plans.length > 0 && (
+          {dash && latest.length > 0 && (
             <div className="border-t border-gold/25 pt-4">
               <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-charcoal/70">
-                Evaluated RAPID Candidates
+                Latest attempt per strategy
               </h4>
               <div className="space-y-1.5 text-xs">
-                {dash.plans.slice(0, 6).map((pl) => (
+                {latest.map((pl) => (
                   <div
                     key={pl.planId}
                     className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 ${
@@ -237,7 +262,7 @@ export const ResilienceLab: React.FC = () => {
               </h3>
               {dash?.activePlan && (
                 <p className="text-xs text-charcoal/70">
-                  Verified: {dash.activePlan.verifiedCount}/{dash.activePlan.totalScenarios} • Worst-case moves:{' '}
+                  Verified: {dash.activePlan.verifiedCount}/{dash.activePlan.totalScenarios} • Among verified cases, most moves:{' '}
                   {dash.activePlan.worstCaseRelocation ?? '—'} • Mean moves:{' '}
                   {dash.activePlan.meanRelocation ?? '—'}
                 </p>
@@ -356,19 +381,19 @@ export const ResilienceLab: React.FC = () => {
                 Two Identical Weddings — Comparative Simulator
               </h3>
               <p className="text-xs text-charcoal/70">
-                Identical guests, identical venue capacity, identical disruptions, and identical minimum-disruption recovery solver.
+                Same guest list, venue and recovery solver. A separation test may pick a different pair for each plan.
               </p>
             </div>
           </div>
           {comp && (
-            <Badge variant={comp.hypothesisSupported ? 'emerald' : 'amber'}>
-              {comp.hypothesisSupported ? (
+            <Badge variant={!identical && !incomplete && comp.hypothesisSupported ? 'emerald' : 'amber'}>
+              {identical ? 'Same plan selected' : incomplete ? 'Incomplete evidence' : comp.hypothesisSupported ? (
                 <>
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Central Hypothesis Demonstrated
+                  <CheckCircle2 className="h-3.5 w-3.5" /> RAPID ahead on this run
                 </>
               ) : (
                 <>
-                  <ShieldAlert className="h-3.5 w-3.5" /> Tradeoff Observed
+                  <ShieldAlert className="h-3.5 w-3.5" /> Comparison complete
                 </>
               )}
             </Badge>
@@ -376,15 +401,37 @@ export const ResilienceLab: React.FC = () => {
         </div>
 
         {!comp ? (
-          <p className="mt-4 text-xs text-charcoal/65">
-            Run RAPID or Resilience Tests to generate the side-by-side Two Identical Weddings benchmark.
-          </p>
+          <div className="mt-4 rounded-xl border border-gold/30 bg-ivory/70 p-4">
+            {!dash?.activePlan ? <p className="text-sm">Generate a RAPID plan first.</p> :
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="max-w-2xl">
+                  <h4 className="text-sm font-semibold text-burgundy">Compare your active plan with a fresh comfort-first baseline</h4>
+                  <p className="mt-1 text-xs leading-5 text-charcoal/75">
+                    The baseline gets up to 20 seconds to find a valid plan. Both plans then face the same
+                    disruptions. This refreshes the scores and certificate while keeping your seating assignments.
+                  </p>
+                  <p className="mt-2 text-xs font-medium text-burgundy" role="status">
+                    {compare.isPending ? step : changed ? 'Run Resilience Tests to save the contract first.' :
+                      'Keep this tab open while the comparison runs.'}
+                  </p>
+                </div>
+                <button type="button" onClick={() => compare.mutate()} disabled={busy || changed}
+                  className="rounded-lg bg-burgundy px-5 py-2.5 text-sm font-semibold text-ivory hover:bg-burgundy-dark disabled:opacity-50">
+                  {compare.isPending ? 'Comparing…' : 'Build comparison'}
+                </button>
+              </div>}
+            {compare.isError && <p role="alert" className="mt-3 text-sm text-critical">{compare.error.message}</p>}
+          </div>
         ) : (
           <div className="mt-5 space-y-6">
             <div className="rounded-lg border border-gold/30 bg-ivory/70 p-3.5 text-xs text-charcoal">
-              {comp.summary}
+              {identical ? 'RAPID selected the same plan as the baseline. These are not independent plans.' :
+                incomplete ? 'Some scenarios remain unresolved. Compare verified counts before drawing conclusions.' :
+                comp.summary}
             </div>
 
+            {dash && <BudgetAdvisor key={comp.conventional.planId + comp.aasan.planId + dash.contract.maxExistingGuestRelocation}
+              saved={dash.contract.maxExistingGuestRelocation} comp={comp} guests={dash.guestSummary.confirmed} />}
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-gold/30 bg-ivory text-[11px] font-semibold uppercase text-burgundy">
@@ -401,14 +448,19 @@ export const ResilienceLab: React.FC = () => {
                     <td className="px-4 py-2 font-mono font-bold text-emerald-brand">{comp.aasan.recoverySuccessRate}% ({comp.aasan.verifiedScenarios}/{comp.aasan.totalScenarios})</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-2 font-medium">Mean Guest Relocation</td>
-                    <td className="px-4 py-2 font-mono">{comp.conventional.meanGuestRelocation} moves</td>
-                    <td className="px-4 py-2 font-mono font-bold text-burgundy">{comp.aasan.meanGuestRelocation} moves</td>
+                    <td className="px-4 py-2 font-medium">Failed / unresolved</td>
+                    <td className="px-4 py-2 font-mono">{comp.conventional.failedScenarios} / {comp.conventional.unverifiedScenarios}</td>
+                    <td className="px-4 py-2 font-mono">{comp.aasan.failedScenarios} / {comp.aasan.unverifiedScenarios}</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-2 font-medium">Worst-Case Relocation</td>
-                    <td className="px-4 py-2 font-mono">{comp.conventional.worstCaseRelocation} moves</td>
-                    <td className="px-4 py-2 font-mono font-bold">{comp.aasan.worstCaseRelocation} moves</td>
+                    <td className="px-4 py-2 font-medium">Mean moves (verified)</td>
+                    <td className="px-4 py-2 font-mono">{comp.conventional.verifiedScenarios ? comp.conventional.meanGuestRelocation + ' moves' : '—'}</td>
+                    <td className="px-4 py-2 font-mono font-bold text-burgundy">{comp.aasan.verifiedScenarios ? comp.aasan.meanGuestRelocation + ' moves' : '—'}</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2 font-medium">Most moves (verified)</td>
+                    <td className="px-4 py-2 font-mono">{comp.conventional.verifiedScenarios ? comp.conventional.worstCaseRelocation + ' moves' : '—'}</td>
+                    <td className="px-4 py-2 font-mono font-bold">{comp.aasan.verifiedScenarios ? comp.aasan.worstCaseRelocation + ' moves' : '—'}</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-2 font-medium">Mandatory Violations</td>
